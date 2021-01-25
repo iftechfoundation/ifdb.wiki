@@ -71,7 +71,7 @@ If you're seeing a directory listing when you try to view your site, and mod_rew
 
 # Setting up MySQL
 
-IFDB was written against good old MySQL 5. The `docker-compose.yml` requests the current latest version of MySQL, currently 5.x. You should use MySQL 5, and should not attempt to use a newer version of MySQL or MariaDB.
+IFDB was written against good old MySQL 5. The `docker-compose.yml` requests the current latest version of MySQL, currently 5.x. (You might be able to get by with MariaDB 10, but MySQL 8 has known incompatibilities. See [PR #10](https://github.com/iftechfoundation/ifdb/pull/10) for details.
 
 MySQL 5.7 comes with a bunch of `sql_mode` settings designed to protect us from ourselves. To circumvent these protections, you'll need to run `set global sql_mode = '';` as the MySQL root user. (The Docker configuration does that for you automatically.)
 
